@@ -90,7 +90,7 @@ const Wp=window.Wp={
 // ---------- Schiessen ----------
 function hurtBot(b,dm,head){
   b.hp-=dm;if(b.peer)hits[b.peer]=(hits[b.peer]||0)+dm;
-  beep(head?1400:900,.06,.03);$('x').textContent='\u2715';setTimeout(()=>$('x').textContent='+',90);
+  if(window.Feel)Feel.hit(head,dm,b.hp<=0);beep(head?1400:900,.06,.03);$('x').textContent='\u2715';setTimeout(()=>$('x').textContent='+',90);
   if(b.hp<=0&&bots.includes(b)){kill(b);kfeed('Gegner ausgeschaltet \u2014 Heilung & Munition gedroppt');p.kills++;beep(520,.1,.1);beep(780,.15,.2)}}
 function puff(end){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,6,6),new THREE.MeshBasicMaterial({color:0xd8ccb4,transparent:true,opacity:.8}));m.position.copy(end);scene.add(m);setTimeout(()=>{scene.remove(m);m.geometry.dispose();m.material.dispose()},120)}
 shoot=function(){

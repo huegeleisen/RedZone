@@ -69,6 +69,7 @@ function build(){
   if(built||typeof gun==='undefined')return;built=true;
   const ar=new THREE.Group();for(const c of[...gun.children]){gun.remove(c);ar.add(c)}gun.add(ar);groups.ar=ar;
   groups.sniper=buildSniper();groups.shotgun=buildShotgun();groups.pistol=buildPistol();groups.knife=buildKnife();
+  if(window.RZM){RZM.det('sniper',groups.sniper);RZM.det('shotgun',groups.shotgun);RZM.det('pistol',groups.pistol);RZM.det('ar',ar)}
   for(const k of['sniper','shotgun','pistol','knife']){groups[k].visible=false;gun.add(groups[k])}
 }
 // ---------- Zustand ----------

@@ -40,6 +40,17 @@ function dress(b){
   const hm=add(new THREE.SphereGeometry(.215,16,10,0,Math.PI*2,0,Math.PI*.55),sm(0x2f3a2b,.55,.35),0,1.79,0);hm.scale.set(1,.9,1.08);   // Helm
   add(new THREE.BoxGeometry(.3,.05,.12),sm(0x151515,.4,.5),0,1.72,.19);       // Visier
   for(const x of[-.27,.27])add(new THREE.BoxGeometry(.12,.2,.14),sm(0x3a3d36,.7,.3),x,.95,.08);  // Taschen
+  // v9: mehr Ausruestung
+  const dk=sm(0x23262a,.75,.25),pl=sm(0x4a4f44,.55,.4),tg=sm(0x1a1c1f,.6,.6);
+  for(const x of[-.31,.31])add(new THREE.BoxGeometry(.16,.07,.22),pl,x,1.52,0);            // Schulterplatten
+  add(new THREE.BoxGeometry(.4,.07,.24),dk,0,1.02,.02);                                      // Gurt
+  for(const x of[-.14,0,.14])add(new THREE.BoxGeometry(.1,.12,.07),sm(0x3a3d36,.7,.3),x,1.0,.17);   // Magazintaschen
+  add(new THREE.BoxGeometry(.3,.22,.04),pl,0,1.3,.18);                                       // Frontplatte
+  for(const x of[-.11,.11])add(new THREE.BoxGeometry(.13,.13,.1),pl,x,.52,.1);               // Knieschoner
+  add(new THREE.BoxGeometry(.26,.12,.18),sm(0x1d1f1c,.9,0),0,1.64,.02);                      // Halstuch
+  add(new THREE.CylinderGeometry(.018,.018,.1,8),tg,.07,1.88,.2).rotation.x=Math.PI/2;       // Nachtsicht-Rohr
+  add(new THREE.BoxGeometry(.18,.04,.05),dk,0,1.9,.2);
+  add(new THREE.BoxGeometry(.16,.16,.1),dk,.28,.93,-.02);                                    // Holster
   const m=new THREE.AnimationMixer(s),clip=n=>m.clipAction(THREE.AnimationClip.findByName(model.animations,n));
   const run=clip('Run'),idle=clip('Idle');run.play();idle.play();
   m.update(0);mixers.set(b,{m,run,idle,x:b.g.position.x,z:b.g.position.z,v:0,acc:0});

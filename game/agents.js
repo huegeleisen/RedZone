@@ -134,7 +134,16 @@ function throwNade(){
   cam.getWorldDirection(_d);const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.17,10),gmat);
   m.position.copy(cam.position).addScaledVector(_d,.6);m.position.y-=.12;scene.add(m);
   const v=_d.clone().multiplyScalar(17);v.y+=3.5;v.x+=(p.vx||0)*.5;v.z+=(p.vz||0)*.5;
-  nades.push({m,v,t:0,b:0});if(window.sfx)sfx.throw()}
+  nades.push({m,v,t:0,b:0});if(window.sfx)sfx.throw();
+  evs.push({q:++evq,t:performance.now(),x:+m.position.x.toFixed(2),y:+m.position.y.toFixed(2),z:+m.position.z.toFixed(2),vx:+v.x.toFixed(2),vy:+v.y.toFixed(2),vz:+v.z.toFixed(2)})}
+// Online: Granaten-Ereignisse fuer andere Spieler
+const evs=[],lastQ={};let evq=0;
+window.netEv=()=>{const n=performance.now();while(evs.length&&n-evs[0].t>3500)evs.shift();return evs.length?evs.map(e=>({q:e.q,x:e.x,y:e.y,z:e.z,vx:e.vx,vy:e.vy,vz:e.vz})):0};
+window.onNetEv=(id,list)=>{if(!Array.isArray(list))return;
+  if(lastQ[id]===undefined){lastQ[id]=Math.max(0,...list.map(e=>e.q));return}
+  for(const e of list){if(e.q<=lastQ[id])continue;lastQ[id]=e.q;
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.17,10),gmat);m.position.set(e.x,e.y,e.z);scene.add(m);
+    nades.push({m,v:new THREE.Vector3(e.vx,e.vy,e.vz),t:0,b:0,remote:1});if(window.sfx)sfx.throw()}};
 function sees(eye,fwd,target,cosFov){
   _v.copy(target).sub(eye);const d=_v.length();if(d>48)return false;_v.divideScalar(d||1);
   if(_v.dot(fwd)<cosFov)return false;

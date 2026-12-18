@@ -50,12 +50,12 @@ const PRIM={
 const pre=el('div');pre.id='pre';document.body.appendChild(pre);
 let timer=null,cb=null,t0=0,LEN=45,done=true;
 window.Pre={ok:false,open,active:()=>!done};
-function open(callback){
-  cb=callback;done=false;pre.innerHTML='';pre.style.display='flex';
+function open(callback,opt){
+  opt=opt||{};LEN=opt.len||45;cb=callback;done=false;pre.innerHTML='';pre.style.display='flex';
   try{document.exitPointerLock()}catch(e){}
   const online=window.lobbyCount&&lobbyCount()>0&&window.__preOnline!==false;
   const top=el('div','top'),cd=el('div','cd',String(LEN)),tt=el('div','tt');
-  const info=el('em','','');tt.append(el('b','',online?'Lobby':'Vorbereitung'),el('span','','Runde startet in'),info);top.append(cd,tt);
+  const info=el('em','','');tt.append(el('b','',opt.title||(online?'Lobby':'Vorbereitung')),el('span','',opt.sub||'Runde startet in'),info);top.append(cd,tt);
   const bar=el('div','bar');const bi=el('i');bar.append(bi);
   pre.append(top,bar);
   // Agent
@@ -77,7 +77,7 @@ function open(callback){
   paint();
   t0=performance.now();clearInterval(timer);
   const upd=()=>{const left=Math.max(0,LEN-(performance.now()-t0)/1000);cd.textContent=Math.ceil(left);cd.classList.toggle('hot',left<=10);bi.style.width=(left/LEN*100)+'%';
-    const n=(window.__preOnline!==false&&window.lobbyCount)?lobbyCount():0;info.textContent=n>0?n+' Spieler in der Lobby':'Gegen 15 Bots';
+    const n=(window.__preOnline!==false&&window.lobbyCount)?lobbyCount():0;info.textContent=opt.info!=null?opt.info:(n>0?n+' Spieler in der Lobby':'Gegen 15 Bots');
     if(left<=0)finish()};
   upd();timer=setInterval(upd,250);
 }

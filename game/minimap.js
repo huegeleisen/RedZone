@@ -23,13 +23,13 @@ function buildStatic(){
   rect(...WORLD.plaza.slice(0,2),...WORLD.plaza.slice(2),'#c9bb9f');
   const pk=WORLD.park;rect(pk[0],pk[1],pk[2],pk[3],'#6f9a54');
   const yd=WORLD.yard;rect(yd[0],yd[1],yd[2],yd[3],'#6f9a54');
-  rect(60,72,14,26,'#3f8ea3');
-  rect(-H,H,WORLD.canalZ-WORLD.canalHW-.5,WORLD.canalZ+WORLD.canalHW+.5,'#8f9499');
-  rect(-H,H,WORLD.canalZ-WORLD.canalHW,WORLD.canalZ+WORLD.canalHW,'#3f8ea3');
-  for(const b of WORLD.bridges)rect(b-2.6,b+2.6,WORLD.canalZ-WORLD.canalHW-.5,WORLD.canalZ+WORLD.canalHW+.5,'#d6cfc0');
+  rect(-H,H,WORLD.seaZ,H+6,'#2f7f95');rect(-H,H,56,WORLD.seaZ,'#b4ab9a');
+  for(const q of WORLD.piers)rect(q[0],q[1],q[2],q[3],'#8a6a44');
+  for(const t of WORLD.terr||[])rect(t[0],t[1],t[2],t[3],t[4]<2?'#bfb28f':t[4]<4?'#c9bc9b':'#d6caa9');
+  rect(58,78,-6,6,'#3f8ea3');
   for(const b of WORLD.bld)rect(b.x0,b.x1,b.z0,b.z1,b.k==='tower'?'#a8906a':b.k==='church'?'#e8dcc4':b.k==='warehouse'?'#d6c9ad':'#ece3cf');
   g.fillStyle='#2e3441';
-  for(const b of boxes){const h=b.max.y-b.min.y;if(h>1.5&&b.min.y<1.2&&Math.min(b.max.x-b.min.x,b.max.z-b.min.z)<8&&b.max.x-b.min.x>.08&&b.max.z-b.min.z>.08)g.fillRect(X(b.min.x),Z(b.min.z),(b.max.x-b.min.x)*SC,(b.max.z-b.min.z)*SC)}
+  for(const b of boxes){const h=b.max.y-b.min.y;if(h>1.5&&b.min.y<6&&Math.min(b.max.x-b.min.x,b.max.z-b.min.z)<8&&b.max.x-b.min.x>.08&&b.max.z-b.min.z>.08)g.fillRect(X(b.min.x),Z(b.min.z),(b.max.x-b.min.x)*SC,(b.max.z-b.min.z)*SC)}
   for(const b of WORLD.bld)if(b.k==='tower'){g.fillStyle='#8a7550';g.fillRect(X(b.x0),Z(b.z0),(b.x1-b.x0)*SC,(b.z1-b.z0)*SC)}
   g.fillStyle='#4f7c3a';for(const t of WORLD.trees){g.beginPath();g.arc(X(t[0]),Z(t[1]),2.1*SC,0,7);g.fill()}
   g.fillStyle='#4aa3c7';g.beginPath();g.arc(X(0),Z(0),3.4*SC,0,7);g.fill();g.fillStyle='#cfc8ba';g.beginPath();g.arc(X(0),Z(0),1*SC,0,7);g.fill();
@@ -77,7 +77,7 @@ bc.style.cursor='crosshair';
 bc.addEventListener('mousedown',e=>{if(!bigOn)return;e.preventDefault();
   if(e.button===1){const r=bc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2*OFF-OFF,z=(e.clientY-r.top)/r.height*2*OFF-OFF;if(window.addPing)addPing(x,z,p.y,e.button===1?1:0)}});
 bc.addEventListener('auxclick',e=>e.preventDefault());
-const LABELS=[['Kanal',-78,WORLD.canalZ-4],['Markt',0,-25],['Kirche',-55,20],['Park',67,-2],['Lagerhalle',-33,45],['Kirchhof',-77,46],['Turm',-65.8,29]];
+const LABELS=[['Burg',0,-90],['Terrassen',-40,-66],['Markt',0,-26],['Kirche',-55,10],['Giardino',68,-18],['Hafen',0,54],['Container',-66,57],['Leuchtturm',88,56],['Meer',0,90]];
 function drawBig(){
   const sz=Math.floor(Math.min(innerWidth*.92,innerHeight*.84));if(bc.width!==sz){bc.width=bc.height=sz}
   const k=sz/(2*OFF*SC),W=(x,z)=>[(x+OFF)*SC,(z+OFF)*SC];
